@@ -4,8 +4,6 @@ name: release
 # bumps, commits, tags and pushes). The pushed `v*` tag runs this workflow after the CI gates.
 # A published version is never replaced: the updater and the installer pin checksums.
 on:
-  push:
-    tags: ['v*']
   workflow_dispatch:
 
 permissions:

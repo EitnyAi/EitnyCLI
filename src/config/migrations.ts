@@ -14,7 +14,7 @@ const isObject = (v: unknown): v is Record<string, unknown> =>
 /** Key N migrates a version-N document to N+1. */
 export const MIGRATIONS: Record<number, Migration> = {
   /**
-   * 1 → 2: `atc serve` is gone (ADR "Name the product Atomic Server and align the commands with
+   * 1 → 2: `atc serve` is gone (ADR "Name the product Eitny Server and align the commands with
    * the app"). Its engine and the duplicate `engines.provider` become `engines.default`; its model,
    * context size and GPU layers are dropped — the model is named on `atc run`, and the other two are
    * engine settings the core owns.

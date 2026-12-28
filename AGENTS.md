@@ -18,11 +18,11 @@ every task. Anything that applies only sometimes lives behind a link.
 
 ## 1. What this is
 
-**Atomic Server**: one binary, `atc`, that embeds `atomic-chat-core` (engines, models, the OpenAI-compatible
+**Eitny Server**: one binary, `atc`, that embeds `atomic-chat-core` (engines, models, the OpenAI-compatible
 `/v1` API) and adds what a server needs — a background server process that owns the data folder, a web
 admin on loopback, a terminal UI, and the privileged host steps of managed runtimes. No engine ships inside:
-engines are installed on demand and the core picks the build for the hardware. Atomic Server is a separate
-product from the Atomic Chat desktop app; they share the core and nothing else. Words in user-facing text
+engines are installed on demand and the core picks the build for the hardware. Eitny Server is a separate
+product from the EitnyChat desktop app; they share the core and nothing else. Words in user-facing text
 follow [`docs/concepts.md`](docs/concepts.md) ("server", not "daemon"; `run`/`unload` a model).
 
 This iteration is the **scaffold**: real where the core already does the work (daemon lifecycle, health,

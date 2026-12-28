@@ -2,18 +2,18 @@
 
 One vocabulary for the code's user-facing text, the help, the terminal UI, the web admin and the docs.
 When a word here and a word somewhere else disagree, this file wins and the other place gets fixed. The
-decision behind it is [Name the product Atomic Server and align the commands with the app](decisions/2026-09-25-name-the-product-atomic-server-and-align-the-commands-with-the-app.md).
+decision behind it is [Name the product Eitny Server and align the commands with the app](decisions/2026-09-25-name-the-product-atomic-server-and-align-the-commands-with-the-app.md).
 
 ## Names
 
 | Name | What it is | Where it appears |
 | --- | --- | --- |
-| **Atomic Server** | The product: it keeps models on a machine and serves them over an OpenAI-compatible API. | README, help, terminal UI, web admin, release notes, installers. |
+| **Eitny Server** | The product: it keeps models on a machine and serves them over an OpenAI-compatible API. | README, help, terminal UI, web admin, release notes, installers. |
 | **`atc`** | The product's command, one binary per platform. | Every command line. Short on purpose: it is typed all day. |
-| **Atomic Chat** | The desktop app. A separate product for a different audience; it shares the core and nothing else. | Only when comparing the two. |
+| **EitnyChat** | The desktop app. A separate product for a different audience; it shares the core and nothing else. | Only when comparing the two. |
 | **the core** (`atomic-chat-core`, npm `@atomic-chat/core`) | The library both products embed: engines, models, the API. | Docs and code; users meet it as "core 0.5.1" in versions. |
 | `atomic-chat-cli` | This repository's name, and the core's name for the data folder scope (`<system data>/atomic-chat-cli/data`). | Never as a product name. |
-| `@atomicbot-ai/atc` | The private workspace package. | Nowhere user-facing. |
+| `@eitnyai/atc` | The private workspace package. | Nowhere user-facing. |
 
 The desktop app can put a command of its own on `PATH` (its strings call it `atomic-chat-cli`); that is
 the core's CLI, not `atc`. Both would own the same data folder, so `atc` refuses to attach to it
@@ -23,7 +23,7 @@ the core's CLI, not `atc`. Both would own the same data folder, so `atc` refuses
 
 | Term | Meaning | Not to be confused with |
 | --- | --- | --- |
-| **server** | Atomic Server's background process: the core, the API and the web admin in one process that owns the data folder. `atc start` / `stop` / `restart` / `status`. | "daemon" is its name in the code (`src/daemon/`, `atc daemon`), not in anything a user reads. |
+| **server** | Eitny Server's background process: the core, the API and the web admin in one process that owns the data folder. `atc start` / `stop` / `restart` / `status`. | "daemon" is its name in the code (`src/daemon/`, `atc daemon`), not in anything a user reads. |
 | **engine** | What runs a model: llama.cpp, MLX, TensorRT-LLM; vLLM and SGLang later. The desktop app calls the family "Engine" too. | A model. |
 | **engine build** | One installed variant of an engine for this hardware, e.g. llama.cpp b6000 CUDA 12.4. | The desktop app calls it "backend"; we do not, because "backend" means a server to most readers. |
 | **model** | Weights in the data folder: GGUF for llama.cpp, a safetensors snapshot for TensorRT-LLM and MLX. Downloading a model does not start it. | A running model. |

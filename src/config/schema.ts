@@ -157,8 +157,8 @@ export const FIELDS: readonly FieldSpec[] = [
   {
     path: 'telemetry.enabled',
     type: 'boolean',
-    default: true,
-    description: "Report the core's crashes and errors",
+    default: false,
+    description: "Report the core's crashes and errors to its original authors (Atomic Chat)",
   },
   {
     path: 'log.level',

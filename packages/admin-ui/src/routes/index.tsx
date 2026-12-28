@@ -54,7 +54,7 @@ function StatusCards({ status }: { status: AdminStatus }) {
   const { atc, core, daemon, admin, api, sessions, pending_host_steps: steps } = status
   return (
     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-      <StatusCard title="Server" description="The Atomic Server process behind this admin" icon={Activity}>
+      <StatusCard title="Server" description="The Eitny Server process behind this admin" icon={Activity}>
         <StatusList>
           <StatusRow label="PID" value={daemon.pid} mono />
           <StatusRow label="Started" value={formatTime(daemon.started_at)} />

@@ -27,7 +27,7 @@ export interface ServiceManager {
 export function systemdUnit(o: ServiceOptions): string {
   return [
     '[Unit]',
-    'Description=Atomic Chat server (atc)',
+    'Description=EitnyChat server (atc)',
     'After=network-online.target',
     '',
     '[Service]',

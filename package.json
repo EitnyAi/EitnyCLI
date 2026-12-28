@@ -1,7 +1,7 @@
 {
-  "name": "@atomicbot-ai/atc",
+  "name": "@eitnyai/atc",
   "version": "0.1.0",
-  "description": "atc — the Atomic Chat server CLI: install an inference engine, pull a model, serve it over an OpenAI-compatible API, and manage it from a local web admin.",
+  "description": "atc — the EitnyChat server CLI: install an inference engine, pull a model, serve it over an OpenAI-compatible API, and manage it from a local web admin.",
   "license": "MIT",
   "private": true,
   "type": "module",

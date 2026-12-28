@@ -3,11 +3,11 @@
   Install a released `atc` (a single binary) from GitHub Releases on Windows. Adapted from atomic-agent.
 
 .EXAMPLE
-  irm https://github.com/AtomicBot-ai/atomic-chat-cli/releases/latest/download/install.ps1 | iex
+  irm https://github.com/EitnyAi/EitnyCLI/releases/latest/download/install.ps1 | iex
 
 .NOTES
   Environment overrides (mirror install.sh):
-    ATC_REPO         owner/repo   (default: AtomicBot-ai/atomic-chat-cli)
+    ATC_REPO         owner/repo   (default: EitnyAi/EitnyCLI)
     ATC_VERSION      v0.1.0       (optional: pin a tag; default: latest)
     ATC_INSTALL_DIR  path         (default: %LOCALAPPDATA%\atc)
     ATC_NO_PATH      1            (optional: skip the user PATH update)
@@ -16,7 +16,7 @@
 $ErrorActionPreference = "Stop"
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12 } catch {}
 
-$Repo = if ($env:ATC_REPO) { $env:ATC_REPO } else { "AtomicBot-ai/atomic-chat-cli" }
+$Repo = if ($env:ATC_REPO) { $env:ATC_REPO } else { "EitnyAi/EitnyCLI" }
 $Version = $env:ATC_VERSION
 $InstallDir = if ($env:ATC_INSTALL_DIR) { $env:ATC_INSTALL_DIR } else { Join-Path $env:LOCALAPPDATA "atc" }
 $Arch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "aarch64" } else { "x86_64" }

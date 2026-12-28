@@ -56,7 +56,7 @@ added to `PATH` (rc file with the marker `# added by atc installer`, or the user
 
 ## Self-update
 
-`atc update --check` works: it reads `https://api.github.com/repos/AtomicBot-ai/atomic-chat-cli/releases/latest`,
+`atc update --check` works: it reads `https://api.github.com/repos/EitnyAi/EitnyCLI/releases/latest`,
 compares semver (pre-releases sort before releases) and prints whether a newer version exists.
 `atc update` without `--check` is a stub until iteration 6; the hint is to re-run the installer. The pure
 parts are already in `src/update/`: `semver.ts`, `checksums.ts` (the `SHA256SUMS` parser), `replace-plan.ts`

@@ -1,11 +1,16 @@
-# Atomic Server
+<img src="assets/logo.svg" alt="Eitny CLI logo" width="112">
 
-**Atomic Server** keeps models on a machine — Linux, Windows or macOS, usually a headless server — and
+# Eitny CLI
+
+> A fork of [atomic-chat-cli](https://github.com/AtomicBot-ai/atomic-chat-cli), renamed and adapted for Eitny. The authors' copyright and licence stay as they are;
+> the atomic-chat-cli team does not support this version. Error reports, which go to the original authors, are off by default. The newer [Eitny Server](https://github.com/EitnyAi/EitnyServer) continues this work.
+
+**Eitny Server** keeps models on a machine — Linux, Windows or macOS, usually a headless server — and
 serves them over an OpenAI-compatible API on `http://127.0.0.1:1337/v1`. Its command is **`atc`**. It
-embeds [`atomic-chat-core`](https://github.com/AtomicBot-ai/atomic-chat-core) as a library and ships as
+embeds [`atomic-chat-core`](https://github.com/EitnyAi/EitnyCore) as a library and ships as
 one binary per platform, with no engine inside: engines are installed on demand, and the core picks the
 build for the hardware. The same server has a web admin on `127.0.0.1:1338` and a terminal UI (bare `atc`)
-for people who would rather not type commands. Atomic Server and the Atomic Chat desktop app are separate
+for people who would rather not type commands. Eitny Server and the EitnyChat desktop app are separate
 products for different audiences: they share the core (and the core's per-user managed-runtime root) and
 nothing else. The words used everywhere — server, engine, engine build, model, run, unload — are defined
 in [`docs/concepts.md`](docs/concepts.md).
@@ -17,11 +22,24 @@ in [`docs/concepts.md`](docs/concepts.md).
 
 ## Quick start on a server
 
+There is no Eitny release yet, so the installers below have nothing to download. Build from source with Bun
+and Node 22:
+
 ```sh
-curl -fsSL https://github.com/AtomicBot-ai/atomic-chat-cli/releases/latest/download/install.sh | sh
+git clone https://github.com/EitnyAi/EitnyCLI.git
+cd EitnyCLI
+bun install --frozen-lockfile
+npm run build:ui
+npm run build:bin    # a standalone executable in dist/bin/
 ```
 
-On Windows, in PowerShell: `irm https://github.com/AtomicBot-ai/atomic-chat-cli/releases/latest/download/install.ps1 | iex`.
+From the first release published in this repository, the installer works as well:
+
+```sh
+curl -fsSL https://github.com/EitnyAi/EitnyCLI/releases/latest/download/install.sh | sh
+```
+
+On Windows, in PowerShell: `irm https://github.com/EitnyAi/EitnyCLI/releases/latest/download/install.ps1 | iex`.
 
 The installer downloads the release's `SHA256SUMS`, picks the binary for this machine, verifies it, puts it
 in `~/.local/bin/atc` (`%LOCALAPPDATA%\atc\atc.exe` on Windows) and adds that directory to `PATH`.

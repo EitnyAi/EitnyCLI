@@ -1,5 +1,5 @@
 /**
- * Who this is: the Atomic Chat logo in half blocks and the product's name, as a welcome box on the
+ * Who this is: the EitnyChat logo in half blocks and the product's name, as a welcome box on the
  * Overview (the way Claude Code greets you) and as one line in the header everywhere else.
  */
 
@@ -10,27 +10,24 @@ import type { DaemonView } from '../state.js'
 import type { Role } from '../theme.js'
 import { useTone } from '../theme.js'
 
-export const PRODUCT_NAME = 'Atomic Server'
+export const PRODUCT_NAME = 'Eitny Server'
 export const TAGLINE = 'Local models behind an OpenAI-compatible API'
 /** The logo in one character, for the compact header. */
-export const MARK = '✳'
+export const MARK = 'ⓔ'
 
-/** A run of logo cells; `bar` marks the "/" bar that lies on top of the others in the real logo. */
+/** A run of logo cells; `bar` marks the solid left half of the "e", painted brighter than the right one. */
 type Piece = readonly [text: string, bar?: true]
 
-/**
- * `Atomic-Chat/web-app/public/images/atomic-chat-logo.png`, thinned and sampled to 16×8 half blocks.
- * The "/" bar is painted brighter than the other three, as it sits above them in the 3D mark.
- */
+/** The Eitny "e", sampled to 16×8 half blocks from its two outlines. */
 export const LOGO: readonly (readonly Piece[])[] = [
-  [['       ▄▄']],
-  [['  ▄█▄  ██  '], ['▄█▄', true]],
-  [['   ▀█████'], ['███▀', true]],
-  [[' ▄▄▄███'], ['█████', true], ['▄▄▄']],
-  [[' ▀▀▀█'], ['████', true], ['███▀▀▀']],
-  [['   '], ['▄████', true], ['████▄']],
-  [['  '], ['▀█▀', true], ['  ██  ▀█▀']],
-  [['       ▀▀']],
+  [['    '], ['▄▄█ ', true], ['▀█▄▄    ']],
+  [['  '], ['█████  ', true], ['▀████  ']],
+  [[' '], ['██████   ', true], ['█████ ']],
+  [['███████  ', true], ['███████']],
+  [['███████ ', true], ['▀▀▀▀▀▀▀▀']],
+  [[' '], ['██████         ', true]],
+  [['  '], ['█████▄        ', true]],
+  [['    '], ['▀▀██▄       ', true]],
 ]
 export const LOGO_WIDTH = 16
 

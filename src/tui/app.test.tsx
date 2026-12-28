@@ -223,7 +223,7 @@ describe('the terminal UI', () => {
   it('keeps the logo and the name on every screen, so switching screens moves nothing', async () => {
     const ui = mount()
     await ui.sees('Local models behind an OpenAI-compatible API')
-    expect(ui.frame()).toContain('▄█▄  ██  ▄█▄')
+    expect(ui.frame()).toContain('█████  ▀████')
     ui.dispatch({ type: 'daemon', daemon: { kind: 'down', error: undefined } })
     await ui.sees('s start the server')
     const tabsAt = (frame: string) => frame.split('\n').findIndex((l) => l.includes('1 Overview'))
@@ -234,12 +234,12 @@ describe('the terminal UI', () => {
       expect(tabsAt(ui.frame()), `tab bar after ${key}`).toBe(overview)
     }
     expect(ui.frame()).toContain('Every action here is also a plain command')
-    expect(ui.frame()).not.toContain('✳ Atomic Server')
+    expect(ui.frame()).not.toContain('ⓔ Eitny Server')
   })
 
   it('shows one brand line instead on a small terminal', async () => {
     const ui = mount({ terminal: fakeTerminal(80, 20) })
-    await ui.sees('✳ Atomic Server · atc 0.1.0')
+    await ui.sees('ⓔ Eitny Server · atc 0.1.0')
     expect(ui.frame()).not.toContain('Local models behind')
   })
 

@@ -47,7 +47,7 @@ export async function attachCore(options: AttachOptions): Promise<CoreLink> {
   } catch (error) {
     if (!(error instanceof AtomicCoreError && error.code === 'CORE_NOT_RUNNING')) throw error
     if (!options.launch) {
-      throw new AtcError('ATC_DAEMON_NOT_RUNNING', 'Atomic Server is not running for this data folder.', {
+      throw new AtcError('ATC_DAEMON_NOT_RUNNING', 'Eitny Server is not running for this data folder.', {
         details: paths.dataFolder,
         hint: 'start it with `atc start`',
       })
@@ -71,14 +71,10 @@ export async function attachCore(options: AttachOptions): Promise<CoreLink> {
     DAEMON_RECORD_TIMEOUT_MS
   )
   if (!record) {
-    throw new AtcError(
-      'ATC_DAEMON_FOREIGN',
-      'The data folder is owned by a core that is not Atomic Server.',
-      {
-        details: `pid ${owner.record.pid}, core ${owner.record.version} — probably \`atomic-chat-core\`'s own CLI`,
-        hint: 'stop it (`atomic-chat-core shutdown`) or use a separate --data-folder',
-      }
-    )
+    throw new AtcError('ATC_DAEMON_FOREIGN', 'The data folder is owned by a core that is not Eitny Server.', {
+      details: `pid ${owner.record.pid}, core ${owner.record.version} — probably \`atomic-chat-core\`'s own CLI`,
+      hint: 'stop it (`atomic-chat-core shutdown`) or use a separate --data-folder',
+    })
   }
   return new HttpCoreLink({
     endpoint: {
